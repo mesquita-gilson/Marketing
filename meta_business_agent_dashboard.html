@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Meta Business Agent 2026</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#111827; --panel2:#162033; --line:#263246; --text:#e5e7eb;
+      --muted:#9ca3af; --brand:#2d6cdf; --brand2:#00d4ff; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    }
+    *{box-sizing:border-box} body{background:radial-gradient(circle at top left,#17315f 0,#0b1220 32%,#060913 100%); color:var(--text); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+    .hero{min-height:92vh; display:flex; align-items:center; position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+    .orb{position:absolute; border-radius:50%; filter:blur(35px); opacity:.55; animation:float 8s ease-in-out infinite alternate}.orb.one{width:260px;height:260px;background:#2563eb;right:8%;top:12%}.orb.two{width:180px;height:180px;background:#06b6d4;left:7%;bottom:13%}
+    @keyframes float{from{transform:translateY(0)}to{transform:translateY(-35px)}}
+    .glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035)); border:1px solid rgba(255,255,255,.12); box-shadow:0 20px 60px rgba(0,0,0,.35); backdrop-filter:blur(16px); border-radius:28px}
+    .badge-soft{background:rgba(45,108,223,.16); color:#a9c7ff; border:1px solid rgba(91,141,255,.35)}
+    .kpi{background:linear-gradient(160deg,#111827,#172237);border:1px solid var(--line);border-radius:22px;padding:22px;height:100%; transition:.25s}.kpi:hover,.cardx:hover{transform:translateY(-4px);border-color:#4169ac}.kpi .icon{width:46px;height:46px;border-radius:16px;background:rgba(45,108,223,.18);display:grid;place-items:center;color:#8cb6ff;font-size:1.45rem}.big{font-size:clamp(2rem,5vw,4.8rem);font-weight:800;line-height:.98;letter-spacing:-.05em}.lead2{color:#cbd5e1;font-size:1.13rem}.muted{color:var(--muted)}
+    .section{padding:70px 0}.cardx{background:linear-gradient(160deg,#111827,#151f31); border:1px solid var(--line); border-radius:24px; padding:24px; height:100%; transition:.25s}.cardx h5{font-weight:750}.nav-pills .nav-link{color:#b8c3d7;border:1px solid var(--line);margin:.25rem;border-radius:999px}.nav-pills .nav-link.active{background:linear-gradient(90deg,var(--brand),#00a3ff);color:white;border-color:transparent}.timeline{position:relative;margin-left:12px}.timeline:before{content:"";position:absolute;left:10px;top:4px;bottom:4px;width:2px;background:#334155}.titem{position:relative;padding-left:42px;margin-bottom:24px}.titem:before{content:"";position:absolute;left:2px;top:4px;width:18px;height:18px;border-radius:50%;background:#38bdf8;border:3px solid #0b1220;box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{background:#0f172a;border:1px solid #273449;border-radius:18px;padding:16px;text-align:center;min-height:150px}.arrow{font-size:1.8rem;color:#5aa0ff}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;display:inline-flex;gap:8px;align-items:center;margin:4px;background:#0f172a;color:#dbeafe}.risk{border-left:4px solid var(--warn)}.good{border-left:4px solid var(--ok)}.bad{border-left:4px solid var(--bad)}
+    .device{width:310px;max-width:100%;background:#05070d;border:9px solid #1f2937;border-radius:38px;padding:14px;box-shadow:0 35px 90px rgba(0,0,0,.55);margin:auto}.screen{background:#08111f;border-radius:26px;overflow:hidden;min-height:520px}.chatbar{background:#12233f;padding:14px;border-bottom:1px solid #233655}.bubble{max-width:86%;padding:10px 12px;border-radius:16px;margin:10px 12px;font-size:.9rem}.client{background:#1f2937;margin-right:auto}.bot{background:#0b6bcb;margin-left:auto}.typing span{display:inline-block;width:7px;height:7px;background:#cbd5e1;border-radius:50%;margin:0 2px;animation:blink 1s infinite}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}@keyframes blink{50%{opacity:.25}}
+    .source a{color:#9fc3ff}.table-dark{--bs-table-bg:#111827;--bs-table-border-color:#273449}.accordion-button{background:#111827;color:#e5e7eb}.accordion-button:not(.collapsed){background:#172237;color:white}.accordion-body{background:#0f172a;color:#cbd5e1}.form-range::-webkit-slider-thumb{background:#2d6cdf}.footer{border-top:1px solid var(--line);padding:34px 0;color:#9ca3af}.print-btn{position:fixed;right:18px;bottom:18px;z-index:99;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    @media(max-width:992px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.hero{padding:60px 0}}
+    @media print{.print-btn,.nav,.btn{display:none!important}.hero{min-height:auto}.section{padding:24px 0}body{background:white;color:#111}.cardx,.kpi,.glass{box-shadow:none;background:#fff;color:#111;border-color:#ddd}.muted,.lead2{color:#333}.source a{color:#0645ad}.table-dark{--bs-table-bg:#fff;--bs-table-color:#111;--bs-table-border-color:#ddd}.accordion-button,.accordion-body{background:#fff;color:#111}}
+  </style>
+</head>
+<body>
+<button class="btn btn-primary print-btn" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir / PDF</button>
+
+<header class="hero">
+  <div class="orb one"></div><div class="orb two"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge badge-soft rounded-pill px-3 py-2 mb-3"><i class="bi bi-stars me-2"></i>Dashboard didático 2026</span>
+        <h1 class="big mb-4">Meta Business Agent no WhatsApp Business</h1>
+        <p class="lead2 mb-4">O WhatsApp Business começa a sair do atendimento manual e entra na fase dos agentes de IA: atendimento, qualificação, agenda, recomendações, vendas simples e encaminhamento para humanos.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="#mudancas" class="btn btn-primary btn-lg rounded-pill px-4">Ver mudanças</a>
+          <a href="#simulador" class="btn btn-outline-light btn-lg rounded-pill px-4">Simular impacto</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="device">
+          <div class="screen">
+            <div class="chatbar"><strong><i class="bi bi-whatsapp text-success"></i> Atendimento IA</strong><br><small class="muted">online agora</small></div>
+            <div class="bubble client">Olá, procuro um apartamento de 2 dormitórios na Zona Norte.</div>
+            <div class="bubble bot">Claro. Qual faixa de valor e bairro de preferência?</div>
+            <div class="bubble client">Até R$ 500 mil. Santana ou Tucuruvi.</div>
+            <div class="bubble bot">Perfeito. Você pretende financiar ou pagar à vista?</div>
+            <div class="bubble client">Financiamento.</div>
+            <div class="bubble bot">Já identifiquei 3 opções compatíveis. Posso agendar uma visita com o corretor?</div>
+            <div class="bubble bot typing"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section" id="visao">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3"><div class="kpi"><div class="icon mb-3"><i class="bi bi-chat-dots"></i></div><h3>24h</h3><p class="muted mb-0">Atendimento contínuo, sem depender de resposta manual imediata.</p></div></div>
+      <div class="col-md-3"><div class="kpi"><div class="icon mb-3"><i class="bi bi-funnel"></i></div><h3>Leads</h3><p class="muted mb-0">Triagem, perguntas certas e encaminhamento ao vendedor.</p></div></div>
+      <div class="col-md-3"><div class="kpi"><div class="icon mb-3"><i class="bi bi-calendar-check"></i></div><h3>Agenda</h3><p class="muted mb-0">Marcação, confirmação e remarcação de compromissos.</p></div></div>
+      <div class="col-md-3"><div class="kpi"><div class="icon mb-3"><i class="bi bi-graph-up-arrow"></i></div><h3>Venda</h3><p class="muted mb-0">Recomendações e fechamento de vendas simples.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="mudancas">
+  <div class="container">
+    <div class="text-center mb-5"><h2 class="fw-bold">O que mudou</h2><p class="muted">Antes era automação simples. Agora a proposta é agente comercial inteligente.</p></div>
+    <div class="row g-4">
+      <div class="col-lg-6"><div class="cardx bad"><h5><i class="bi bi-clock-history me-2"></i>Antes</h5><ul class="mt-3 mb-0"><li>Mensagem de ausência e saudação.</li><li>Respostas rápidas pré-prontas.</li><li>Catálogo estático.</li><li>Etiquetas manuais.</li><li>Dependência alta de atendimento humano.</li></ul></div></div>
+      <div class="col-lg-6"><div class="cardx good"><h5><i class="bi bi-robot me-2"></i>Agora</h5><ul class="mt-3 mb-0"><li>IA conversa com contexto.</li><li>Qualifica clientes automaticamente.</li><li>Recomenda produtos ou serviços.</li><li>Agenda compromissos.</li><li>Passa casos complexos para uma pessoa real.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="glass p-4 p-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5"><h2 class="fw-bold">Fluxo prático de atendimento</h2><p class="muted">A lógica central é transformar uma mensagem inicial em um cliente qualificado, com menos perda de oportunidade.</p></div>
+        <div class="col-lg-7">
+          <div class="flow">
+            <div class="step"><i class="bi bi-person-lines-fill fs-2 text-info"></i><h6 class="mt-2">Cliente chama</h6><small class="muted">WhatsApp, Instagram ou Messenger</small></div>
+            <div class="step"><i class="bi bi-question-circle fs-2 text-info"></i><h6 class="mt-2">IA pergunta</h6><small class="muted">Orçamento, necessidade, prazo</small></div>
+            <div class="step"><i class="bi bi-search fs-2 text-info"></i><h6 class="mt-2">IA filtra</h6><small class="muted">Perfil e prioridade</small></div>
+            <div class="step"><i class="bi bi-calendar2-check fs-2 text-info"></i><h6 class="mt-2">Agenda</h6><small class="muted">Reunião, visita ou ligação</small></div>
+            <div class="step"><i class="bi bi-person-check fs-2 text-info"></i><h6 class="mt-2">Humano assume</h6><small class="muted">Negociação complexa</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="graficos">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6"><div class="cardx"><h5>Adoção esperada</h5><p class="muted">Estimativa didática para pequenas empresas, considerando a força do WhatsApp no atendimento.</p><canvas id="adoptionChart" height="245"></canvas></div></div>
+      <div class="col-lg-6"><div class="cardx"><h5>Áreas mais impactadas</h5><p class="muted">Quanto mais repetitiva a tarefa, maior o potencial de automação.</p><canvas id="impactChart" height="245"></canvas></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abas">
+  <div class="container">
+    <ul class="nav nav-pills justify-content-center mb-4" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#empresas">Empresas</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#imoveis">Corretores</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#condominios">Condomínios</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#educacao">Educação</button></li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="empresas"><div class="cardx"><h4>Pequenas empresas</h4><p>O maior ganho está em reduzir perda de atendimento. A IA pode responder rápido, explicar produtos, registrar dados do cliente, oferecer opções e chamar um vendedor quando houver intenção real de compra.</p><span class="pill"><i class="bi bi-check-circle"></i> Menos fila</span><span class="pill"><i class="bi bi-check-circle"></i> Mais velocidade</span><span class="pill"><i class="bi bi-check-circle"></i> Menos lead perdido</span></div></div>
+      <div class="tab-pane fade" id="imoveis"><div class="cardx"><h4>Corretores de imóveis</h4><p>A IA pode perguntar região, valor, forma de pagamento, número de dormitórios e urgência. Depois entrega ao corretor somente o cliente mais preparado para visita ou negociação.</p><span class="pill"><i class="bi bi-building"></i> Captação</span><span class="pill"><i class="bi bi-house-check"></i> Visitas</span><span class="pill"><i class="bi bi-cash-coin"></i> Financiamento</span></div></div>
+      <div class="tab-pane fade" id="condominios"><div class="cardx"><h4>Condomínios</h4><p>Pode ajudar em dúvidas frequentes sobre regras, reservas, avisos, manutenção, vencimentos e abertura de chamados. Assuntos sensíveis devem ser encaminhados ao síndico ou administradora.</p><span class="pill"><i class="bi bi-tools"></i> Chamados</span><span class="pill"><i class="bi bi-megaphone"></i> Avisos</span><span class="pill"><i class="bi bi-shield-check"></i> LGPD</span></div></div>
+      <div class="tab-pane fade" id="educacao"><div class="cardx"><h4>Educação</h4><p>Escolas e cursos podem usar para tirar dúvidas administrativas, enviar lembretes, organizar matrículas e orientar alunos. O professor continua essencial na explicação, acompanhamento e avaliação.</p><span class="pill"><i class="bi bi-mortarboard"></i> Matrícula</span><span class="pill"><i class="bi bi-journal-text"></i> Informações</span><span class="pill"><i class="bi bi-calendar-event"></i> Lembretes</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="simulador">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-5"><div class="cardx h-100"><h3>Simulador de impacto</h3><p class="muted">Ajuste o volume mensal de contatos e veja uma estimativa simples de leads recuperados pela resposta imediata.</p><label class="form-label">Contatos por mês: <strong id="leadValue">200</strong></label><input type="range" class="form-range" min="50" max="2000" step="50" value="200" id="leadRange"><label class="form-label mt-3">Taxa estimada de recuperação: <strong id="rateValue">18%</strong></label><input type="range" class="form-range" min="5" max="40" step="1" value="18" id="rateRange"></div></div>
+      <div class="col-lg-7"><div class="cardx h-100"><h3>Resultado estimado</h3><div class="row g-3 mt-2"><div class="col-md-4"><div class="kpi"><small class="muted">Leads recuperados</small><h2 id="recovered">36</h2></div></div><div class="col-md-4"><div class="kpi"><small class="muted">Por semana</small><h2 id="weekly">9</h2></div></div><div class="col-md-4"><div class="kpi"><small class="muted">Por dia útil</small><h2 id="daily">2</h2></div></div></div><p class="muted mt-3 mb-0">Estimativa didática. O resultado real depende de oferta, preço, reputação, qualidade do atendimento e configuração correta da IA.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6"><div class="cardx good"><h4>Melhorias esperadas</h4><ul><li>Resposta rápida a qualquer hora.</li><li>Padronização da primeira abordagem.</li><li>Menos trabalho repetitivo.</li><li>Maior organização do funil comercial.</li><li>Mais dados para tomada de decisão.</li></ul></div></div>
+      <div class="col-lg-6"><div class="cardx risk"><h4>Cuidados necessários</h4><ul><li>Revisar respostas para evitar informação errada.</li><li>Manter atendimento humano para casos delicados.</li><li>Respeitar LGPD e política de privacidade.</li><li>Não automatizar tudo a ponto de perder confiança.</li><li>Treinar a IA com dados corretos da empresa.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5"><div class="cardx"><h3>Quando vira tendência?</h3><p class="muted">Projeção de adoção para negócios que usam WhatsApp como principal canal de contato.</p></div></div>
+      <div class="col-lg-7"><div class="cardx"><div class="timeline">
+        <div class="titem"><h5>2026: pioneiros</h5><p class="muted">Empresas curiosas e mais digitais começam a testar.</p></div>
+        <div class="titem"><h5>2027: crescimento acelerado</h5><p class="muted">Agências, corretores, clínicas, escolas e lojas passam a oferecer atendimento com IA.</p></div>
+        <div class="titem"><h5>2028: uso comum</h5><p class="muted">O cliente começa a esperar resposta imediata com qualidade.</p></div>
+        <div class="titem"><h5>2029-2030: padrão de mercado</h5><p class="muted">Empresas sem IA no atendimento poderão parecer lentas ou desorganizadas.</p></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="accordion" id="faq">
+      <div class="accordion-item border-0 mb-3"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#f1">A IA substitui o vendedor?</button></h2><div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Não totalmente. Ela reduz tarefas repetitivas e melhora a triagem. A negociação, a confiança e as decisões complexas continuam exigindo presença humana.</div></div></div>
+      <div class="accordion-item border-0 mb-3"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f2">Qual é a meta da Meta?</button></h2><div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">A Meta quer transformar WhatsApp, Instagram e Messenger em canais de atendimento, vendas e operação empresarial com agentes de IA.</div></div></div>
+      <div class="accordion-item border-0 mb-3"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f3">Pequena empresa pode usar?</button></h2><div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Sim. O maior potencial está justamente em pequenas empresas que não conseguem manter equipe grande de atendimento e vendas.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="cardx source">
+      <h4>Referências para consulta</h4>
+      <p class="muted">Fontes usadas como base pública para o tema.</p>
+      <ul class="mb-0">
+        <li><a href="https://www.reuters.com/business/meta-launches-enterprise-focused-ai-business-agent-automate-daily-operations-2026-06-03/" target="_blank">Reuters: Meta launches enterprise-focused AI business agent</a></li>
+        <li><a href="https://www.meta.com/business/" target="_blank">Meta for Business</a></li>
+        <li><a href="https://business.whatsapp.com/" target="_blank">WhatsApp Business</a></li>
+        <li><a href="https://www.meta.ai/" target="_blank">Meta AI</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container d-flex flex-wrap justify-content-between gap-3">
+    <span>Dashboard didático sobre Meta Business Agent 2026</span>
+    <span>Criado por Gilson Mesquita da Silva</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const ctx1 = document.getElementById('adoptionChart');
+new Chart(ctx1,{type:'line',data:{labels:['2026','2027','2028','2029','2030'],datasets:[{label:'Adoção esperada',data:[15,35,58,76,88],tension:.38,fill:true}]},options:{responsive:true,plugins:{legend:{labels:{color:'#dbeafe'}}},scales:{x:{ticks:{color:'#cbd5e1'},grid:{color:'#233047'}},y:{ticks:{color:'#cbd5e1',callback:v=>v+'%'},grid:{color:'#233047'},min:0,max:100}}}});
+const ctx2 = document.getElementById('impactChart');
+new Chart(ctx2,{type:'bar',data:{labels:['Atendimento','Agenda','Vendas simples','Pós-venda','Gestão'],datasets:[{label:'Potencial de impacto',data:[92,82,72,68,45]}]},options:{indexAxis:'y',plugins:{legend:{labels:{color:'#dbeafe'}}},scales:{x:{ticks:{color:'#cbd5e1',callback:v=>v+'%'},grid:{color:'#233047'},max:100},y:{ticks:{color:'#cbd5e1'},grid:{color:'#233047'}}}}});
+const leadRange=document.getElementById('leadRange'), rateRange=document.getElementById('rateRange');
+function updateSim(){const leads=+leadRange.value, rate=+rateRange.value; const rec=Math.round(leads*rate/100); document.getElementById('leadValue').textContent=leads; document.getElementById('rateValue').textContent=rate+'%'; document.getElementById('recovered').textContent=rec; document.getElementById('weekly').textContent=Math.round(rec/4); document.getElementById('daily').textContent=Math.max(1,Math.round(rec/22));}
+leadRange.addEventListener('input',updateSim); rateRange.addEventListener('input',updateSim); updateSim();
+</script>
+</body>
+</html>
